@@ -35,3 +35,12 @@ vim.keymap.set("n", "<leader>x", "<cmd>!chmod +x %<CR>", { silent = true })
 vim.keymap.set("n", "<leader><leader>", function()
     vim.cmd("so")
 end)
+
+local function open_claude_split()
+    vim.notify("Opening Claude...")
+    vim.cmd("rightbelow vnew")
+    local status = vim.fn.termopen("claude")
+    vim.notify("Termopen returned: " .. tostring(status))
+end
+
+vim.keymap.set("n", "<leader>c", open_claude_split, { noremap = true, desc = "Open Claude in split" })
