@@ -31,16 +31,11 @@ vim.keymap.set("n", "<leader>j", "<cmd>lprev<CR>zz")
 vim.keymap.set("n", "<leader>s", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]])
 vim.keymap.set("n", "<leader>x", "<cmd>!chmod +x %<CR>", { silent = true })
 
-
-vim.keymap.set("n", "<leader><leader>", function()
-    vim.cmd("so")
-end)
-
 local function open_claude_split()
-    vim.notify("Opening Claude...")
+    vim.notify("Opening Claude split...")
     vim.cmd("rightbelow vnew")
-    local status = vim.fn.termopen("claude")
-    vim.notify("Termopen returned: " .. tostring(status))
+    local status = vim.fn.termopen({ "claude" })
+    vim.notify("Termopen status: " .. tostring(status))
 end
 
 vim.keymap.set("n", "<leader>c", open_claude_split, { noremap = true, desc = "Open Claude in split" })
