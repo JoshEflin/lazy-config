@@ -14,7 +14,25 @@ vim.opt.wrap = true
 
 vim.opt.swapfile = false
 vim.opt.backup = false
-vim.opt.undodir = os.getenv("HOME") .. "/.vim/undodir"
+
+-- Get home directory, handling Windows env vars properly
+local home = os.getenv("HOME")
+if not home then
+    home = os.getenv("USERPROFILE")
+end
+if not home then
+    local drive = os.getenv("HOMEDRIVE")
+    local path = os.getenv("HOMEPATH")
+    if drive and path then
+        home = drive .. path
+    end
+end
+
+if home then
+    vim.opt.undodir = home:gsub("\\", "/") .. "/.vim/undodir"
+else
+    vim.opt.undodir = vim.fn.stdpath("data") .. "/undodir"
+end
 vim.opt.undofile = true
 
 vim.opt.hlsearch = false
