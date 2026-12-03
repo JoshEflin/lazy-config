@@ -1,3 +1,5 @@
+local env = require("ragingpenguin.environment")
+
 vim.opt.guicursor = ""
 
 vim.opt.nu = true
@@ -15,24 +17,7 @@ vim.opt.wrap = true
 vim.opt.swapfile = false
 vim.opt.backup = false
 
--- Get home directory, handling Windows env vars properly
-local home = os.getenv("HOME")
-if not home then
-    home = os.getenv("USERPROFILE")
-end
-if not home then
-    local drive = os.getenv("HOMEDRIVE")
-    local path = os.getenv("HOMEPATH")
-    if drive and path then
-        home = drive .. path
-    end
-end
-
-if home then
-    vim.opt.undodir = home:gsub("\\", "/") .. "/.vim/undodir"
-else
-    vim.opt.undodir = vim.fn.stdpath("data") .. "/undodir"
-end
+vim.opt.undodir = env.get_home() .. "/.vim/undodir"
 vim.opt.undofile = true
 
 vim.opt.hlsearch = false
@@ -46,4 +31,8 @@ vim.opt.isfname:append("@-@")
 
 vim.opt.updatetime = 50
 vim.opt.colorcolumn = '80'
-vim.opt.runtimepath:prepend("/home/ragingpenguin/.opam/default/share/ocp-indent/vim")
+-- Per-machine runtimepath (e.g. ocp-indent on ARCH), from environment.lua
+local rtp_prefix = env.config.runtimepath_prefix
+if rtp_prefix ~= "" then
+    vim.opt.runtimepath:prepend(rtp_prefix)
+end

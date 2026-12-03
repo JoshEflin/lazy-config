@@ -20,17 +20,16 @@ end)
 require('mason').setup({})
 
 local ok, registry = pcall(require, 'mason-registry')
-if ok then
+-- Only hit the network to refresh the registry when tree-sitter-cli is missing,
+-- instead of refreshing on every startup.
+if ok and not registry.is_installed('tree-sitter-cli') then
     registry.refresh(function()
-        local ts_cli = registry.get_package('tree-sitter-cli')
-        if not ts_cli:is_installed() then
-            ts_cli:install()
-        end
+        registry.get_package('tree-sitter-cli'):install()
     end)
 end
 
 require('mason-lspconfig').setup({
-    ensure_installed = { 'rust_analyzer', 'gopls' },
+    ensure_installed = { 'rust_analyzer' },
     handlers = {
         lsp_zero.default_setup,
         lua_ls = function()
@@ -40,13 +39,7 @@ require('mason-lspconfig').setup({
         end,
     }
 })
-require('mason-nvim-dap').setup({
-    ensure_installed = { "go", "typescript", "javascript", "ocaml" },
-    automatic_installation = true,
-})
-
--- OCaml LSP must be installed via opam (opam install ocaml-lsp-server), not Mason
-vim.lsp.enable('ocamllsp')
+-- mason-nvim-dap is configured in lua/ragingpenguin/plugins.lua
 
 --local cmp = require('cmp')
 --local cmp_select = { behavior = cmp.SelectBehavior.Select }

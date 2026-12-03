@@ -12,19 +12,39 @@ local physical_environment = {
         runtimepath_prefix = "",
     },
     WORK = {
-        config_user = "work_user",
+        config_user = "Jeflin",
         runtimepath_prefix = "",
     },
 }
 
 local function detect_environment()
     local home = get_home()
-    if home:match("Eflin") then
+    if home:match("Jeflin") then
+        return "WORK"
+    elseif home:match("Eflin") then
         return "WIN"
     elseif home:match("Josh") then
         return "ARCH"
     end
     return "WIN"
+end
+
+local function is_windows()
+    return vim.fn.has("win32") == 1
+end
+
+-- Resolve an executable from PATH, falling back to ~/.local/bin
+-- (Neovim launched from a shortcut may not inherit the full PATH).
+local function find_executable(name)
+    local exe = vim.fn.exepath(name)
+    if exe ~= "" then
+        return exe
+    end
+    local candidate = get_home() .. "/.local/bin/" .. name .. (is_windows() and ".exe" or "")
+    if vim.fn.executable(candidate) == 1 then
+        return candidate
+    end
+    return nil
 end
 
 local env = detect_environment()
@@ -35,4 +55,6 @@ return {
     config = config,
     physical_environment = physical_environment,
     get_home = get_home,
+    is_windows = is_windows,
+    find_executable = find_executable,
 }

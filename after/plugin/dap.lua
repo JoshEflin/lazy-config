@@ -114,11 +114,3 @@ vim.keymap.set("n", "<Leader>B", function() dap.set_breakpoint(vim.fn.input("Bre
 vim.keymap.set("n", "<leader>gb", dap.run_to_cursor, opts)
 vim.keymap.set("n", "<Leader>dr", dap.repl.open, opts)
 vim.keymap.set("n", "<Leader>dl", dap.run_last, opts)
-
--- Language-specific configurations (example for Go)
-local ok_dap_go, dap_go = pcall(require, "dap-go")
-if ok_dap_go then
-    dap_go.setup()
-else
-    vim.notify("nvim-dap-go not found", vim.log.levels.WARN)
-end

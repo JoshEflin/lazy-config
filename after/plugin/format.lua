@@ -13,7 +13,6 @@ format_on_save.setup({
         javascript = formatters.lsp,
         json = formatters.lsp,
         lua = formatters.lsp,
-        go = formatters.lsp,
         markdown = formatters.lsp,
         openscad = formatters.lsp,
         python = formatters.black,
@@ -25,7 +24,6 @@ format_on_save.setup({
         typescript = formatters.lsp,
         typescriptreact = formatters.lsp,
         yaml = formatters.lsp,
-        ocaml = formatters.shell({ cmd = { "ocamlformat", "--impl", "%" } }),
 
         -- Add your own shell formatters:
         --    myfiletype = formatters.shell({ cmd = { "myformatter", "%" } }),

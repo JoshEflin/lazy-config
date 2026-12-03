@@ -132,10 +132,6 @@ return {
         dependencies = { "mfussenegger/nvim-dap" },
     },
     {
-        "leoluz/nvim-dap-go",
-        dependencies = { "mfussenegger/nvim-dap" },
-    },
-    {
         "jay-babu/mason-nvim-dap.nvim",
         dependencies = { "williamboman/mason.nvim", "mfussenegger/nvim-dap" },
         config = function()
