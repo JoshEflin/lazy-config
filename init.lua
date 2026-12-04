@@ -1,2 +1,3 @@
-require('ragingpenguin')
---require('Joshua')
+require("ragingpenguin")
+print("hello world")
+
