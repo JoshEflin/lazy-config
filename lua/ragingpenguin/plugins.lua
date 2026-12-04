@@ -13,16 +13,34 @@ return {
             -- Send selection to chat
             { "<leader>as", "<cmd>CodeCompanionChat Add<cr>",    mode = "v",               desc = "AI Send selection" },
         },
+        opts = function()
+            -- Local Ollama models on ARCH, Copilot everywhere else (WORK/WIN).
+            -- Inside a chat buffer, press `ga` to switch adapter/model on the fly.
+            local is_arch = require("ragingpenguin.environment").current_env == "ARCH"
+            return {
+                interactions = {
+                    chat = {
+                        adapter = is_arch and { name = "ollama", model = "llama3.1:8b" } or "copilot",
+                    },
+                    inline = {
+                        adapter = is_arch and { name = "ollama", model = "qwen2.5-coder:7b" } or "copilot",
+                    },
+                },
+            }
+        end,
+    },
+
+    -- Only used to sign in to Copilot (`:Copilot auth`), which writes the token
+    -- CodeCompanion reads from ~/AppData/Local/github-copilot/apps.json.
+    -- Ghost-text suggestions are off; set suggestion.enabled = true if you want them.
+    {
+        "zbirenbaum/copilot.lua",
+        cond = require("ragingpenguin.environment").current_env ~= "ARCH",
+        cmd = "Copilot",
+        event = "InsertEnter",
         opts = {
-            -- Pick adapters per interaction type
-            interactions = {
-                chat = {
-                    adapter = { name = "ollama", model = "llama3.1:8b" },
-                },
-                inline = {
-                    adapter = { name = "ollama", model = "qwen2.5-coder:7b" },
-                },
-            },
+            suggestion = { enabled = false },
+            panel = { enabled = false },
         },
     },
 
