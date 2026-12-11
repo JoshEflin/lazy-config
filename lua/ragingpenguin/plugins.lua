@@ -199,5 +199,46 @@ return {
     {
         'nvim-lualine/lualine.nvim',
         dependencies = { 'nvim-tree/nvim-web-devicons' }
-    }
+    },
+
+    -- Startup dashboard with ASCII art
+    {
+        'goolord/alpha-nvim',
+        event = 'VimEnter',
+        dependencies = { 'nvim-tree/nvim-web-devicons' },
+        config = function()
+            local alpha = require('alpha')
+            local dashboard = require('alpha.themes.dashboard')
+
+            -- Swap this out for any ASCII art you like (one string per line)
+            dashboard.section.header.val = {
+                [[                .--.                  ]],
+                [[               |▼_▼ |   GRRR!!        ]],
+                [[               |:_/ |  /              ]],
+                [[              //   \ \                ]],
+                [[             (|     | )               ]],
+                [[            /'\_   _/`\               ]],
+                [[            \___)=(___/               ]],
+                [[                                      ]],
+                [[   ╦═╗╔═╗╔═╗╦╔╗╔╔═╗  ╔═╗╔═╗╔╗╔╔═╗╦ ╦╦╔╗╔]],
+                [[   ╠╦╝╠═╣║ ╦║║║║║ ╦  ╠═╝║╣ ║║║║ ╦║ ║║║║║]],
+                [[   ╩╚═╩ ╩╚═╝╩╝╚╝╚═╝  ╩  ╚═╝╝╚╝╚═╝╚═╝╩╝╚╝]],
+            }
+            dashboard.section.header.opts.hl = 'Function'
+
+            dashboard.section.buttons.val = {
+                dashboard.button('f', '  Find file', '<cmd>Telescope find_files<CR>'),
+                dashboard.button('r', '  Recent files', '<cmd>Telescope oldfiles<CR>'),
+                dashboard.button('g', '  Live grep', '<cmd>Telescope live_grep<CR>'),
+                dashboard.button('n', '  New file', '<cmd>ene <BAR> startinsert<CR>'),
+                dashboard.button('l', '󰒲  Lazy', '<cmd>Lazy<CR>'),
+                dashboard.button('q', '  Quit', '<cmd>qa<CR>'),
+            }
+
+            dashboard.section.footer.val = 'Stay angry. Write code.'
+            dashboard.section.footer.opts.hl = 'Comment'
+
+            alpha.setup(dashboard.config)
+        end,
+    },
 }
